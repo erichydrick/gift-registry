@@ -1,32 +1,35 @@
 {
-  "profile-form-bad-last-email": { "visible": true },
-  "profile-header-bad-last-email": {
-    "value": "Root  Profile",
-    "visible": true
-  },
-  "first-name-bad-last-email": {
-    "value": "FailedLastAndEmail",
-    "visible": true
-  },
-  "last-name-bad-last-email": {
-    "value": "",
-    "visible": true
-  },
-  "display-name-bad-last-email": {
-    "value": "Root",
-    "visible": true
-  },
-  "email-bad-last-email": {
-    "value": "",
-    "visible": true
-  },
-  "household-name-bad-last-email": {
-    "value": "Failed update last name and email house",
-    "visible": true
-  },
-  "profile-submit-bad-last-email": { "visible": true },
-  "first-name-error-bad-last-email": { "visible": false },
-  "household-error-bad-last-email": { "visible": false },
-  "last-name-error-bad-last-email": { "visible": true },
-  "profile-error-bad-last-email": { "visible": false }
+    "profile-form-bad-last-email": {},
+    "profile-header-bad-last-email": {
+        "value": "Root  Profile"
+    },
+    "first-name-bad-last-email": {
+        "value": "FailedLastAndEmail"
+    },
+    "last-name-bad-last-email": {},
+    "display-name-bad-last-email": {
+        "value": "Root"
+    },
+    "email-bad-last-email": {
+        "disabled": true,
+        "value": ""
+    },
+    "household-name-bad-last-email": {
+        "value": "Failed update last name and email house"
+    },
+    "profile-submit-bad-last-email": {
+        "presentOnly": true
+    },
+    "first-name-error-bad-last-email": {
+        "omitted": true
+    },
+    "household-error-bad-last-email": {
+        "omitted": true
+    },
+    "last-name-error-bad-last-email": {
+        "presentOnly": true
+    },
+    "profile-error-bad-last-email": {
+        "omitted": true
+    }
 }

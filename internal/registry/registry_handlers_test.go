@@ -285,12 +285,6 @@ func TestAddItem(t *testing.T) {
 			testName:     "Invalid person",
 			token:        "cant-add-session",
 		},
-		/*
-			TODO:
-			TEST CASES NEEDED (TO VERIFY SHOWING ERROR MESSAGES AND KEEP FORM VALUES):
-			2. INVALID ITEM ALREADY IN DB (NOT SURE I CAN DO THAT...)
-				-> SHOULD BE PART OF THE VIEW TESTS, BUT WHAT DO I WANT THIS TO ACTUALLY *DO*?
-		*/
 	}
 
 	for _, data := range testData {

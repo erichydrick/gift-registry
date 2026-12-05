@@ -1,0 +1,13 @@
+{
+    "verify-code": {},
+    "verify-code-error": {
+        "omitted": true
+    },
+    "verify-email": {
+        "hidden": true,
+        "value": "unregistereduser@localhost.com"
+    },
+    "verify-error": {
+        "omitted": true
+    }
+}

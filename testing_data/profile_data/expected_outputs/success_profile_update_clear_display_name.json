@@ -1,32 +1,37 @@
 {
-  "profile-form-clear-display": { "visible": true },
-  "profile-header-clear-display": {
-    "value": "Clear Displayname Profile",
-    "visible": true
-  },
-  "first-name-clear-display": {
-    "value": "Clear",
-    "visible": true
-  },
-  "last-name-clear-display": {
-    "value": "Displayname",
-    "visible": true
-  },
-  "display-name-clear-display": {
-    "value": "Clear",
-    "visible": true
-  },
-  "email-clear-display": {
-    "value": "cleardisplayname@localhost.com",
-    "visible": true
-  },
-  "household-name-clear-display": {
-    "value": "Clear display name success house",
-    "visible": true
-  },
-  "profile-submit-clear-display": { "visible": true },
-  "first-name-error-clear-display": { "visible": false },
-  "household-error-clear-display": { "visible": false },
-  "last-name-error-clear-display": { "visible": false },
-  "profile-error-clear-display": { "visible": false }
+    "profile-form-clear-display": {},
+    "profile-header-clear-display": {
+        "value": "Clear Displayname Profile"
+    },
+    "first-name-clear-display": {
+        "value": "Clear"
+    },
+    "last-name-clear-display": {
+        "value": "Displayname"
+    },
+    "display-name-clear-display": {
+        "value": "Clear"
+    },
+    "email-clear-display": {
+        "disabled": true,
+        "value": "cleardisplayname@localhost.com"
+    },
+    "household-name-clear-display": {
+        "value": "Clear display name success house"
+    },
+    "profile-submit-clear-display": {
+        "presentOnly": true
+    },
+    "first-name-error-clear-display": {
+        "omitted": true
+    },
+    "household-error-clear-display": {
+        "omitted": true
+    },
+    "last-name-error-clear-display": {
+        "omitted": true
+    },
+    "profile-error-clear-display": {
+        "omitted": true
+    }
 }

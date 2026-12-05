@@ -1,18 +1,10 @@
 {
-    "registry-person-nine": {
-        "visible": true
-    },
+    "registry-person-nine": {},
     "registry-person-nine-label": {
-        "visible": true,
         "value": "Tiny Tim's Registry"
     },
-    "item-list-person-nine": {
-        "visible": true
-    },
-    "item-list-person-nine": {
-        "visible": true
-    },
+    "item-list-person-nine": {},
     "register-gift-btn-person-nine": {
-        "visible": true
+        "presentOnly": true
     }
 }

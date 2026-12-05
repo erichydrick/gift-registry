@@ -54,7 +54,9 @@
     {{template "header" (dict "pageName" "registry" "loggedIn" true)}}
 
     <div id="registries">
-        <div id="registry-error-message" class="centered content error overflow-y shadowed" {{if eq .ErrorMsg ""}}hidden{{end}}>{{.ErrorMsg}}</div>
+        {{if ne .ErrorMsg ""}}
+        <div id="registry-error-message" class="centered content error overflow-y shadowed">{{.ErrorMsg}}</div>
+        {{end}}
         {{range .Wishlists}}
         {{template "registry-table" .}}
         {{end}}

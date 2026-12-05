@@ -1,18 +1,13 @@
 {
-    "registries": {
-        "visible": true
-    },
+    "registries": {},
     "registry-error-message": {
-        "visible": false
+        "omitted": true
     },
-    "registry-protected-endpoint-user": {
-        "visible": true
-    },
+    "registry-protected-endpoint-user": {},
     "registry-protected-endpoint-user-label": {
-        "value": "Protected's Registry",
-        "visible": true
+        "value": "Protected's Registry"
     },
     "registry-protected-endpoint-user-nothing-wanted-msg": {
-        "visible": true
+        "presentOnly": true
     }
 }

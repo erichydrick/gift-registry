@@ -1,14 +1,17 @@
 {{define "verify-login-form"}}
 <form id="verify-form" hx-post="/verify" class="flex-column">
-    <div id="verify-error" class="danger" {{if ne .Errors.ErrorMessage "" }}{{else}}hidden{{end}}>
+    {{if ne .Errors.ErrorMessage "" }}
+    <div id="verify-error" class="danger">
         {{.Errors.ErrorMessage}}
     </div>
+    {{end}}
     <div class="form-input-group">
         <label for="verify-code">Verification code</label>
         <div class="flex-column">
             <input type="text" id="verify-code" name="code" />
-            <small id="verify-code-error" class="danger" {{if eq .Errors.Code ""
-                }}hidden{{end}}>{{.Errors.Code}}</small>
+            {{if ne .Errors.Code "" }}
+            <small id="verify-code-error" class="danger">{{.Errors.Code}}</small>
+            {{end}}
         </div>
     </div>
     <input type="hidden" id="verify-email" name="email" value='{{.Email}}' />

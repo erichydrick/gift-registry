@@ -1,14 +1,11 @@
 {
-    "verify-code": {
-        "visible": true
-    },
+    "verify-code": {},
     "verify-email": {
-        "visible": false
+        "hidden": true,
+        "value": "moreTriesTokenTest@localhost.com"
     },
     "verify-error": {
-        "visible": true
+        "presentOnly": true
     },
-    "verify-form": {
-        "visible": true
-    }
+    "verify-form": {}
 }

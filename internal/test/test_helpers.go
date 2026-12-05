@@ -15,8 +15,11 @@ import (
 
 // Holds the details needed to validate page contents
 type ElementValidation struct {
-	Value   string `json:"value"`
-	Visible bool   `json:"visible"`
+	Disabled    bool   `json:"disabled"`
+	Hidden      bool   `json:"hidden"`
+	Omitted     bool   `json:"omitted"`
+	Value       string `json:"value"`
+	PresentOnly bool   `json:"presentOnly"`
 }
 
 // Stub for the Emailer interface so I can validate emailing in automated
@@ -40,7 +43,6 @@ type UserData struct {
 
 const (
 	DefaultUserAgent = "test-user-agent"
-	externalIDLength = 40
 )
 
 func (em *EmailMock) SendVerificationEmail(ctx context.Context, to []string, code string, getenv func(string) string) error {
@@ -54,7 +56,7 @@ func (em *EmailMock) SendVerificationEmail(ctx context.Context, to []string, cod
 	return nil
 }
 
-func CheckElement(root html.Node, id string) (html.Node, bool) {
+func checkElement(root html.Node, id string) (html.Node, bool) {
 
 	/*
 		If this element has the ID we're looking for, return true.
@@ -71,7 +73,7 @@ func CheckElement(root html.Node, id string) (html.Node, bool) {
 	*/
 	for node := range root.Descendants() {
 
-		if childNode, ok := CheckElement(*node, id); ok {
+		if childNode, ok := checkElement(*node, id); ok {
 
 			return childNode, true
 
@@ -99,9 +101,38 @@ func CleanupDatabase(targetDB string) error {
 	return nil
 }
 
-// Checks if the element has the hidden property or hidden class.
-// Returns true if either is found
-func ElementVisible(node html.Node) bool {
+// elementDisabled checks to see if the given element has the property or CSS
+// class "disabled." Returns true if it does, and false otherwise.
+func elementDisabled(node html.Node) bool {
+
+	for _, attr := range node.Attr {
+
+		switch strings.ReplaceAll(attr.Key, " ", "") {
+
+		case "disabled":
+			return true
+
+		case "class":
+			/* I don't use this class now, but I want to mimic the "hidden" check */
+			if strings.Contains(attr.Val, "disabled") {
+				return true
+			}
+
+		default:
+			continue
+
+		}
+
+	}
+
+	/* Elements are enabled by default */
+	return false
+
+}
+
+// elementHidden checks to see if the given element has the property or CSS
+// class "hidden." Returns true if it does, and false otherwise.
+func elementHidden(node html.Node) bool {
 
 	for _, attr := range node.Attr {
 
@@ -113,17 +144,20 @@ func ElementVisible(node html.Node) bool {
 
 		/* The hidden property means the element is not visible */
 		case "hidden":
-			return false
+			return true
+
 		case "class":
 			/* The "hidden" class will set the element's display to none */
 			if strings.Contains(attr.Val, "hidden") {
-				return false
+				return true
 			}
+
 		case "type":
 			/* Hidden inputs are not visible on the page */
 			if strings.Contains(attr.Val, "hidden") {
-				return false
+				return true
 			}
+
 		default:
 			continue
 
@@ -131,7 +165,7 @@ func ElementVisible(node html.Node) bool {
 	}
 
 	/* Assume the element is visible by default */
-	return true
+	return false
 }
 
 func LoadExpectedElements(dirPath string, filename string) (map[string]ElementValidation, error) {
@@ -165,61 +199,72 @@ func LoadExpectedElements(dirPath string, filename string) (map[string]ElementVa
 // ValidatePage goes through the mapping of elements to validation details and
 // confirms that the given HTML has the expected elements with the given
 // properties.
-/* TODO: SHOULD I INCLUDE A NOT ON PAGE CHECK? */
 func ValidatePage(page *html.Node, elements map[string]ElementValidation) error {
 
 	for id, validationInfo := range elements {
 
-		if pageElem, ok := CheckElement(*page, id); !ok {
+		pageElem, ok := checkElement(*page, id)
+		elemValue := elementData(pageElem)
 
-			return fmt.Errorf("could not find element %v on the page", id)
+		switch {
 
-		} else if validationInfo.Value != "" {
+		/*
+			ok => Whether or not we found the element on the page.
+			validationInfo.Omitted => Whether or not it should be on the page
 
-			pageData := elementData(pageElem)
+			These 2 should never equal
+		*/
+		case ok == validationInfo.Omitted:
+			return fmt.Errorf("expected element %v to be present on the page: %v, but was: %v", id, !validationInfo.Omitted, ok)
 
-			/*
-				I like newlines and whitespace, and when it's in the HTML template
-				I'm validating, the value check fails because it picks up the
-				newline. I'm not doing anything where newlines (or their absence)
-				would be relevant.
-			*/
-			pageData = strings.ReplaceAll(pageData, "\n", "")
-			pageData = strings.Trim(pageData, " ")
+		case validationInfo.Hidden != elementHidden(pageElem):
+			return fmt.Errorf("expected element %v to have a hidden value of %v, but it didn't", id, validationInfo.Hidden)
 
-			if validationInfo.Value != pageData {
+		case validationInfo.Disabled != elementDisabled(pageElem):
+			return fmt.Errorf("expected element %v to have a disabled value of %v, but it didn't", id, validationInfo.Disabled)
 
-				return fmt.Errorf("expected element %v to have value = %v, but had %v",
-					id, validationInfo.Value, pageData)
+		case validationInfo.PresentOnly && elemValue == "":
+			return fmt.Errorf("expected element %v to have a value and it did not", id)
 
-			}
+		case !validationInfo.PresentOnly && elemValue != validationInfo.Value:
+			return fmt.Errorf("expected element %v to have a value of %v, but it was %v", id, validationInfo.Value, elemValue)
 
-		} else if elemVis := ElementVisible(pageElem); elemVis != validationInfo.Visible {
-
-			return fmt.Errorf("expected element %v to have visibility = %v, but it was %v", id, validationInfo.Visible, elemVis)
+		default:
+			continue
 
 		}
+
 	}
 
 	return nil
 }
 
 func elementData(pageElem html.Node) string {
+
 	/*
 		Prioritize the value attribute first. Then element body.
 	*/
 	for _, attr := range pageElem.Attr {
-		/*
-			Don't return on an empty value attribute value -
-			try element body next.
-		*/
+
 		if attr.Key == "value" && attr.Val != "" {
+
 			return attr.Val
+
 		}
+
 	}
 
+	/*
+		Don't return on an empty value attribute value -
+		try element body next. (Cleaning up newlines and whitespace first)
+	*/
 	if pageElem.FirstChild != nil {
-		return pageElem.FirstChild.Data
+
+		childData := strings.ReplaceAll(pageElem.FirstChild.Data, "\r", "")
+		childData = strings.ReplaceAll(childData, "\n", "")
+		childData = strings.TrimSpace(childData)
+		return childData
+
 	}
 
 	return ""

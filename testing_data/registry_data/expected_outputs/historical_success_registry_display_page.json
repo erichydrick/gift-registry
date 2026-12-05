@@ -1,137 +1,119 @@
 {
     "registry-error-message": {
-        "visible": false
+        "omitted": true
     },
-    "registry-person-one": {
-        "visible": true
-    },
+    "registry-person-one": {},
     "registry-person-one-label": {
-        "visible": true,
         "value": "Mom's Registry"
     },
-    "registry-person-two": {
-        "visible": true
+    "register-gift-btn-person-one": {
+        "omitted": true
     },
+    "registry-person-two": {},
     "registry-person-two-label": {
-        "visible": true,
         "value": "Dad's Registry"
     },
-    "registry-person-three": {
-        "visible": true
+    "register-gift-btn-person-two": {
+        "omitted": true
     },
+    "registry-person-three": {},
     "registry-person-three-label": {
-        "visible": true,
         "value": "Son's Registry"
     },
     "registry-person-three-nothing-wanted-msg": {
-        "visible": true
+        "presentOnly": true
     },
-    "registry-person-four": {
-        "visible": true
+    "register-gift-btn-person-three": {
+        "omitted": true
     },
+    "registry-person-four": {},
     "registry-person-four-label": {
-        "visible": true,
         "value": "Daughter's Registry"
     },
     "registry-person-four-nothing-wanted-msg": {
-        "visible": true
+        "presentOnly": true
     },
-    "registry-person-five": {
-        "visible": true
+    "register-gift-btn-person-four": {
+        "omitted": true
     },
+    "registry-person-five": {},
     "registry-person-five-label": {
-        "visible": true,
         "value": "Grandpa's Registry"
     },
     "registry-person-five-nothing-wanted-msg": {
-        "visible": true
+        "presentOnly": true
     },
-    "registry-person-six": {
-        "visible": true
+    "register-gift-btn-person-five": {
+        "omitted": true
     },
+    "registry-person-six": {},
     "registry-person-six-label": {
-        "visible": true,
         "value": "Grandma's Registry"
     },
     "registry-person-six-nothing-wanted-msg": {
-        "visible": true
+        "presentOnly": true
     },
-    "registry-person-seven": {
-        "visible": true
+    "register-gift-btn-person-six": {
+        "omitted": true
     },
+    "registry-person-seven": {},
     "registry-person-seven-label": {
-        "visible": true,
         "value": "Aunt's Registry"
     },
     "registry-person-seven-nothing-wanted-msg": {
-        "visible": true
+        "presentOnly": true
     },
-    "registry-person-eight": {
-        "visible": true
+    "register-gift-btn-person-seven": {
+        "omitted": true
     },
+    "registry-person-eight": {},
     "registry-person-eight-label": {
-        "visible": true,
         "value": "Uncle's Registry"
     },
     "registry-person-eight-nothing-wanted-msg": {
-        "visible": true
+        "presentOnly": true
+    },
+    "register-gift-btn-person-eight": {
+        "omitted": true
     },
     "item-gift-1-name": {
-        "visible": true,
         "value": "Old gift"
     },
     "item-gift-1-quantity": {
-        "visible": true,
         "value": "0 / 1"
     },
     "item-gift-1-url": {
-        "visible": true,
         "value": ""
     },
     "item-gift-1-notes": {
-        "visible": true,
         "value": "This should not appear"
     },
     "item-gift-1-claimant-0": {
-        "visible": true,
         "value": "The Testers"
     },
     "item-gift-1-claim-0-gift-date": {
-        "visible": true
+        "presentOnly": true
     },
-    "item-gift-1-give-on": {
-        "visible": true
-    },
-    "item-gift-1-claim-button": {
-        "visible": true
-    },
+    "item-gift-1-give-on": {},
+    "item-gift-1-claim-button": {},
     "item-gift-7-name": {
-        "visible": true,
         "value": "Another old gift"
     },
     "item-gift-7-quantity": {
-        "visible": true,
         "value": "0 / 1"
     },
     "item-gift-7-url": {
-        "visible": true,
         "value": ""
     },
     "item-gift-7-notes": {
-        "visible": true,
         "value": ""
     },
     "item-gift-7-claimant-0": {
-        "visible": true,
         "value": "The OtherFamily"
     },
     "item-gift-7-claim-0-gift-date": {
-        "visible": true
+        "presentOnly": true
     },
-    "item-gift-7-give-on": {
-        "visible": true
-    },
-    "item-gift-7-claim-button": {
-        "visible": true
-    }
+    "item-gift-7-give-on": {},
+    "item-gift-7-claim-button": {}
 }
