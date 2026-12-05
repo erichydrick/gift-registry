@@ -10,6 +10,9 @@
 
     <script type="text/javascript">
 
+        let registryNum = 0; 
+        const registryCount = document.querySelectorAll("#registries>.registry").length;
+
         function cancelRequest(id) {
 
             /* Reset the request item form */
@@ -32,16 +35,53 @@
 
         function showForm(id) {
 
+            /* Show the request item form */
             document.getElementById("item-list-" + id).hidden = false;
             document.getElementById("new-item-" + id).hidden = false;
+
+            /* Hide the request item button */
             document.getElementById("register-gift-btn-" + id).hidden = true;
 
+            /* Hide the nothing wanted message if it was showing */
             const notWantedMsg = document.getElementById("registry-" + id + "-nothing-wanted-msg");
             if (notWantedMsg) {
 
                 notWantedMsg.hidden = true;
 
             }
+
+        }
+
+        function nextRegistry() {
+            
+            registryNum++; 
+            showRegistry();
+
+        }
+        
+        function previousRegistry() {
+            
+            registryNum--; 
+            showRegistry();
+
+        }
+
+        function showRegistry() {
+
+            /* "Loop" the registries when you go past an "edge" */
+            if (registryNum >= registryCount) {
+
+                registryNum = 0; 
+
+            } else if (registryNum < 0) {
+
+                registryNum = registryCount - 1;
+
+            }
+
+            /* Show the target registry */
+            document.querySelector("#registries").style.transform = 
+                `translateX(-${registryNum * 100}%)`;
 
         }
 
@@ -60,6 +100,8 @@
         {{range .Wishlists}}
         {{template "registry-table" .}}
         {{end}}
+        <!-- TODO: NEED NAV (AND KEYBOARD SHORTCUTS) -->
+        <!-- TODO: IDEALLY SCROLL AND KEYBOARD SHORTCUTS, BUT NEED TO LOOK INTO THE FORMER -->
     </div>
 
 </body>
