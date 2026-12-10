@@ -2,24 +2,27 @@
 <h3 id="profile-header-{{.ExternalID}}" class="center-text mb-3">{{.DisplayName}} {{.LastName}} Profile</h3>
 <form id="profile-form-{{.ExternalID}}" hx-disable="#profile-submit-{{.ExternalID}}"
     hx-post="/profile/{{.ExternalID}}" hx-target="#profile-{{.ExternalID}}" class="flex-column">
-    <div id="profile-error-{{.ExternalID}}" class="danger flex-row" {{if ne .Errors.ErrorMessage ""
-        }}{{else}}hidden{{end}}>
+    {{if ne .Errors.ErrorMessage ""}}
+    <div id="profile-error-{{.ExternalID}}" class="danger flex-row">
         {{.Errors.ErrorMessage}}
     </div>
+    {{end}}
     <div class="form-input-group">
         <label for="first-name-{{.ExternalID}}">First name</label>
         <div class="flex-column">
             <input type="text" id="first-name-{{.ExternalID}}" name="firstName" value="{{.FirstName}}" />
-            <small id="first-name-error-{{.ExternalID}}" class="danger" {{if eq .Errors.FirstName ""
-                }}hidden{{end}}>{{.Errors.FirstName}}</small>
+            {{if ne .Errors.FirstName ""}}
+            <small id="first-name-error-{{.ExternalID}}" class="danger">{{.Errors.FirstName}}</small>
+            {{end}}
         </div>
     </div>
     <div class="form-input-group">
         <label for="last-name-{{.ExternalID}}">Last name</label>
         <div class="flex-column">
             <input type="text" id="last-name-{{.ExternalID}}" name="lastName" value="{{.LastName}}" />
-            <small id="last-name-error-{{.ExternalID}}" class="danger" {{if eq .Errors.LastName ""
-                }}hidden{{end}}>{{.Errors.LastName}}</small>
+            {{if ne .Errors.LastName ""}}
+            <small id="last-name-error-{{.ExternalID}}" class="danger">{{.Errors.LastName}}</small>
+            {{end}}
         </div>
     </div>
     <div class="form-input-group">
@@ -29,7 +32,7 @@
             <small>This is the name others see on the app</small>
         </div>
     </div>
-    {{ if ne .Type "MANAGED" }}
+    {{if ne .Type "MANAGED"}}
     <div id="email-group-{{.ExternalID}}" class="form-input-group">
         <label for="email-{{.ExternalID}}">Email address</label>
         <div class="flex-column">
@@ -37,16 +40,17 @@
             <small>This is where the login verification code is sent</small>
         </div>
     </div>
-    <div id="household-name-group-{{.ExternalID}}" class="form-input-group" {{ if eq .Type "MANAGED" }}hidden{{end}}>
+    <div id="household-name-group-{{.ExternalID}}" class="form-input-group">
         <label for="household-name-{{.ExternalID}}">Household name</label>
         <div class="flex-column">
             <input type="text" id="household-name-{{.ExternalID}}" name="householdName" value="{{.HouseholdName}}" />
             <small>This is what shows up when you claim a gift request</small>
-            <small id="household-error-{{.ExternalID}}" class="danger" {{if eq .Errors.Household ""
-                }}hidden{{end}}>{{.Errors.Household}}</small>
+            {{if ne .Errors.Household "" }}
+            <small id="household-error-{{.ExternalID}}" class="danger">{{.Errors.Household}}</small>
+            {{end}}
         </div>
     </div>
-    {{ end }}
+    {{end}}
     <div class="w-100">
         <button id="profile-submit-{{.ExternalID}}" class="btn btn-contained primary w-100"
             type="submit">Update</button>

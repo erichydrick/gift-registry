@@ -27,14 +27,14 @@ func TestLoginEmailValidationForm(t *testing.T) {
 		testName           string
 	}{
 		{
-			elementsFile:       "verification_page_elements_no_errors.json",
+			elementsFile:       "verification_page_elements_valid_user.json",
 			email:              "validemailtest@localhost.com",
 			expectedEmailSent:  true,
 			expectedStatusCode: 200,
 			testName:           "Valid email",
 		},
 		{
-			elementsFile:       "verification_page_elements_no_errors.json",
+			elementsFile:       "verification_page_elements_invalid_user.json",
 			email:              "unregistereduser@localhost.com",
 			expectedEmailSent:  false,
 			expectedStatusCode: 200,
@@ -293,30 +293,22 @@ func TestVerification(t *testing.T) {
 
 func TestLogout(t *testing.T) {
 	testData := []struct {
-		createSession    bool
-		expectedElements map[string]test.ElementValidation
-		testName         string
-		token            string
+		createSession bool
+		elementsFile  string
+		testName      string
+		token         string
 	}{
 		{
 			createSession: true,
-			expectedElements: map[string]test.ElementValidation{
-				"login-form":        {Visible: true},
-				"login-email":       {Visible: true},
-				"login-email-error": {Visible: false},
-			},
-			testName: "Successful logout",
-			token:    "logout-sucess-session",
+			elementsFile:  "login_page_elements_no_errors.json",
+			testName:      "Successful logout",
+			token:         "logout-sucess-session",
 		},
 		{
 			createSession: false,
-			expectedElements: map[string]test.ElementValidation{
-				"login-form":        {Visible: true},
-				"login-email":       {Visible: true},
-				"login-email-error": {Visible: false},
-			},
-			testName: "Logout with no session",
-			token:    "not-in-database",
+			elementsFile:  "login_page_elements_no_errors.json",
+			testName:      "Logout with no session",
+			token:         "not-in-database",
 		},
 	}
 
@@ -386,10 +378,17 @@ func TestLogout(t *testing.T) {
 			if err != nil {
 				t.Fatal("Error parsing response body!", err)
 			}
-			err = test.ValidatePage(doc, data.expectedElements)
+
+			expectedElements, err := test.LoadExpectedElements(elementsFilePath, data.elementsFile)
 			if err != nil {
-				t.Fatal(err)
+				t.Fatal("Could not load expected HTML elements from", data.elementsFile, ":", err)
 			}
+
+			err = test.ValidatePage(doc, expectedElements)
+			if err != nil {
+				t.Fatal("HTML validation failed!", err)
+			}
+
 		})
 	}
 }

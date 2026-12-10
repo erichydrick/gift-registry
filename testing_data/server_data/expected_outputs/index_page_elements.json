@@ -1,11 +1,5 @@
 {
-    "application-header": {
-        "visible": true
-    },
-    "page-content": {
-        "visible": true
-    },
-    "redirector": {
-        "visible": true
-    }
+    "application-header": {},
+    "page-content": {},
+    "redirector": {}
 }

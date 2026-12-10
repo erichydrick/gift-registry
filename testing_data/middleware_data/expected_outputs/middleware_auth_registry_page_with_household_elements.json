@@ -1,18 +1,13 @@
 {
-    "registries": {
-        "visible": true
-    },
+    "registries": {},
     "registry-error-message": {
-        "visible": false
+        "omitted": true
     },
-    "registry-protected-endpoint-user-with-household": {
-        "visible": true
-    },
+    "registry-protected-endpoint-user-with-household": {},
     "registry-protected-endpoint-user-with-household-label": {
-        "value": "With's Registry",
-        "visible": true
+        "value": "With's Registry"
     },
     "registry-protected-endpoint-user-with-household-nothing-wanted-msg": {
-        "visible": true
+        "presentOnly": true
     }
 }

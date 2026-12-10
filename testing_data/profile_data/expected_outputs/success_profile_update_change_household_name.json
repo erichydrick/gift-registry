@@ -1,32 +1,37 @@
 {
-  "profile-form-valid-household": { "visible": true },
-  "profile-header-valid-household": {
-    "value": "Valid Household Profile",
-    "visible": true
-  },
-  "first-name-valid-household": {
-    "value": "Valid",
-    "visible": true
-  },
-  "last-name-valid-household": {
-    "value": "Household",
-    "visible": true
-  },
-  "display-name-valid-household": {
-    "value": "Valid",
-    "visible": true
-  },
-  "email-valid-household": {
-    "value": "validhouseholdname@localhost.com",
-    "visible": true
-  },
-  "household-name-valid-household": {
-    "value": "New valid household name",
-    "visible": true
-  },
-  "profile-submit-valid-household": { "visible": true },
-  "first-name-error-valid-household": { "visible": false },
-  "household-error-valid-household": { "visible": false },
-  "last-name-error-valid-household": { "visible": false },
-  "profile-error-valid-household": { "visible": false }
+    "profile-form-valid-household": {},
+    "profile-header-valid-household": {
+        "value": "Valid Household Profile"
+    },
+    "first-name-valid-household": {
+        "value": "Valid"
+    },
+    "last-name-valid-household": {
+        "value": "Household"
+    },
+    "display-name-valid-household": {
+        "value": "Valid"
+    },
+    "email-valid-household": {
+        "disabled": true,
+        "value": "validhouseholdname@localhost.com"
+    },
+    "household-name-valid-household": {
+        "value": "New valid household name"
+    },
+    "profile-submit-valid-household": {
+        "presentOnly": true
+    },
+    "first-name-error-valid-household": {
+        "omitted": true
+    },
+    "household-error-valid-household": {
+        "omitted": true
+    },
+    "last-name-error-valid-household": {
+        "omitted": true
+    },
+    "profile-error-valid-household": {
+        "omitted": true
+    }
 }

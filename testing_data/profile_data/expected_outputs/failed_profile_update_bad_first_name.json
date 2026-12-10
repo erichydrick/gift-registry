@@ -1,44 +1,37 @@
 {
-    "profile-form-bad-first-name": {
-        "visible": true
-    },
+    "profile-form-bad-first-name": {},
     "profile-header-bad-first-name": {
-        "value": "Sudo Name Profile",
-        "visible": true
+        "value": "Sudo Name Profile"
     },
     "first-name-bad-first-name": {
-        "value": "",
-        "visible": true
+        "value": ""
     },
     "last-name-bad-first-name": {
-        "value": "Name",
-        "visible": true
+        "value": "Name"
     },
     "display-name-bad-first-name": {
-        "value": "Sudo",
-        "visible": true
+        "value": "Sudo"
     },
     "email-bad-first-name": {
-        "value": "failedupdatenofirstname@localhost.com",
-        "visible": true
+        "disabled": true,
+        "value": "failedupdatenofirstname@localhost.com"
     },
     "household-name-bad-first-name": {
-        "value": "Failed update first name house",
-        "visible": true
+        "value": "Failed update first name house"
     },
     "profile-submit-bad-first-name": {
-        "visible": true
+        "presentOnly": true
     },
     "first-name-error-bad-first-name": {
-        "visible": true
+        "presentOnly": true
     },
     "household-error-bad-first-name": {
-        "visible": false
+        "omitted": true
     },
     "last-name-error-bad-first-name": {
-        "visible": false
+        "omitted": true
     },
     "profile-error-bad-first-name": {
-        "visible": false
+        "omitted": true
     }
 }

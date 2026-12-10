@@ -46,7 +46,7 @@
             {{end}} 
         </div>
         {{else}}
-        <div id="registry-{{.PersonID}}-nothing-wanted-msg" class="centered center-text"><em>{{.DisplayName}} is happy and content and wants for nothing.</em></div>
+        <div class="centered center-text"><em id="registry-{{.PersonID}}-nothing-wanted-msg">{{.DisplayName}} is happy and content and wants for nothing.</em></div>
         {{end}} 
         {{if and .Editable (ne true .Historical)}} 
         {{template "new-item-form" .}}

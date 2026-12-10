@@ -1,17 +1,15 @@
 {
     "login-email": {
-        "visible": true
+        "value": "no"
     },
     "login-email-error": {
-        "visible": true
+        "presentOnly": true
     },
     "login-error": {
-        "visible": false
+        "omitted": true
     },
-    "login-form": {
-        "visible": true
-    },
+    "login-form": {},
     "login-submit": {
-        "visible": true
+        "presentOnly": true
     }
 }
