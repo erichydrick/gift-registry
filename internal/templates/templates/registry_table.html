@@ -1,59 +1,48 @@
 {{define "registry-table"}}
-<!-- "centered center-text content overflow-x overflow-y shadowed" -->
 <div id="registry-{{.PersonID}}" class="registry shadowed">
     <h3 id="registry-{{.PersonID}}-label" class="center-text mb-3">{{.DisplayName}}'s Registry</h3>
-    <div class="scrollable-x">
-        <div id="item-list-{{.PersonID}}" class="registry-items" {{if not .Items}}hidden{{end}}>
-            <div class="center-text item-name-col">Item</div>
-            <div class="center-text item-qty-col">Still Wants</div>
-            <div class="center-text item-url-col">Link</div>
-            <div class="center-text item-notes-col">Extra Notes</div>
-            <div class="center-text item-claimants-col">Claimed By</div>
-            <div class="center-text item-gift-dates-col">Will Be Given On</div>
-            <div class="center-text item-claim-btns-col"><!-- Adding an unlabeled column for the claim this button --></div>
-        </div>
-        {{if .Items}}
-        <div id="list-table-{{.PersonID}}"> 
-            {{$historical := .Historical}}
-            {{$self := .Self}}
-            {{ range $key, $value := .Items}}
-            <div id="item-{{$key}}" class="registry-items">
-                    <div id="item-{{$key}}-name" class="item-name-col">{{$value.Name}}</div>
-                    <div id="item-{{$key}}-quantity" class="item-qty-col">{{$value.Remaining}} / {{$value.Quantity}}</div>
-                    <div class="item-url-col"><a id="item-{{$key}}-url" href="{{$value.URL}}" target="_blank">{{$value.URL}}</a></div>
-                    <div id="item-{{$key}}-notes" class="item-notes-col">{{$value.Notes}}</div>
-                    <!-- 
-                        TODO: NEED TO FIGURE OUT HOW TO DIFFERENTIATE BETWEEN "I'LL GET
-                        SOME OF THESE" AND "JOINT GIFT"
-                    -->
-                    <div id="item-{{$key}}-claimants" class="item-claimants-col">
-                        {{range $idx, $claim := $value.Claims}}
-                        <span id="item-{{$key}}-claimant-{{$idx}}">{{$claim.Claimant}}</span><br />
-                        {{end}}
-                    </div>
-                    <div id="item-{{$key}}-give-on" class="item-gift-dates-col">
-                        {{range $idx, $claim := $value.Claims}}
-                        <span id="item-{{$key}}-claim-{{$idx}}-gift-date">{{formatDate $claim.GiftDate}}</span>
-                        <br />
-                        {{end}}
-                    </div>
-                   
-                    <div id="item-{{$key}}-claim-button" class="item-claim-btns-col">
-                        {{if and (ne true $historical) (gt $value.Remaining 0) (eq false $self)}} 
-                        <button class="btn primary">We'll get this</button>
-                        {{end}}
-                    </div>
+
+    {{if .Items}}
+    <div id="item-list-{{.PersonID}}">
+        {{$historical := .Historical}}
+        {{$self := .Self}}
+        {{range $key, $value := .Items}}
+        <div id="item-{{$key}}" class="registry-item">
+            <div class="regsitry-item-header">
+                {{if ne $value.URL ""}}
+                <a id="item-{{$key}}-url" href="{{$value.URL}}" target="_blank">
+                {{end}}
+                    <h4 id="item-{{$key}}-name">{{$value.Name}}</h4>
+                {{if ne $value.URL ""}}
+                </a>
+                {{end}}
             </div>
-            {{end}} 
+            <em>Still wants <div id="item-{{$key}}-quantity">{{$value.Remaining}} / {{$value.Quantity}}</div></em>
+            {{if $value.Notes}} 
+            <div id="item-{{$key}}-notes" class="item-notes">
+                {{$value.Notes}}
+            </div>
+            {{end}}
         </div>
-        {{else}}
-        <div class="centered center-text"><em id="registry-{{.PersonID}}-nothing-wanted-msg">{{.DisplayName}} is happy and content and wants for nothing.</em></div>
-        {{end}} 
-        {{if and .Editable (ne true .Historical)}} 
-        {{template "new-item-form" .}}
-        <!-- TODO: THIS NEEDS TO HAVE DIFFERENT TEXT ON DIFFERENT REGISTRIES -->
-        <button id="register-gift-btn-{{.PersonID}}" class="btn create-new-btn shadowed" onclick="showForm({{.PersonID}})">Ask for something</button>
+        <div>
+            {{if and (ne true $historical) (gt $value.Remaining 0) (eq false $self)}} 
+            <input id="item-{{$key}}-claim-button" type="checkbox" />
+            {{end}}
+            {{range $idx, $claim := $value.Claims}}
+            <span id="item-{{$key}}-claimant-{{$idx}}">{{$claim.Claimant}}</span><br />
+            (<span id="item-{{$key}}-claim-{{$idx}}-gift-date">{{formatDate $claim.GiftDate}}</span>)
+            <br />
+            {{end}}
+        </div>
         {{end}}
     </div>
+    {{else}}
+    <div class="centered center-text"><em id="registry-{{.PersonID}}-nothing-wanted-msg">{{.DisplayName}} is happy and content and wants for nothing.</em></div>
+    {{end}} 
+    {{if and .Editable (ne true .Historical)}} 
+    {{template "new-item-form" .}}
+    <!-- TODO: THIS NEEDS TO HAVE DIFFERENT TEXT ON DIFFERENT REGISTRIES -->
+    <button id="register-gift-btn-{{.PersonID}}" class="btn create-new-btn shadowed" onclick="showForm({{.PersonID}})">Ask for something</button>
+    {{end}}
 </div>
 {{end}} 
