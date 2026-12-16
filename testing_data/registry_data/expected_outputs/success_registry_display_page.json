@@ -85,9 +85,6 @@
     "item-gift-1-claim-0-gift-date": {
         "omitted": true
     },
-    "item-gift-1-give-on": {
-        "omitted": true
-    },
     "item-gift-1-claim-button": {
         "omitted": true
     },
@@ -96,9 +93,6 @@
     },
     "item-gift-2-quantity": {
         "value": "0 / 1"
-    },
-    "item-gift-2-url": {
-        "value": ""
     },
     "item-gift-2-notes": {
         "value": "He outgrew his last one"
@@ -115,7 +109,6 @@
     "item-gift-2-claim-1-gift-date": {
         "presentOnly": true
     },
-    "item-gift-2-give-on": {},
     "item-gift-3-name": {
         "value": "New helmet"
     },
@@ -126,13 +119,7 @@
         "value": "https://www.walmart.com"
     },
     "item-gift-3-notes": {
-        "value": ""
-    },
-    "item-gift-3-claimants": {
-        "value": ""
-    },
-    "item-gift-3-give-on": {
-        "value": ""
+        "omitted": true
     },
     "item-gift-4-name": {
         "value": "Headbands"
@@ -158,17 +145,12 @@
     "item-gift-5-quantity": {
         "value": "1 / 1"
     },
-    "item-gift-5-url": {},
-    "item-gift-5-notes": {},
-    "item-gift-5-claimants": {},
-    "item-gift-5-give-on": {},
     "item-gift-6-name": {
         "value": "KitchenAid Attachments"
     },
     "item-gift-6-quantity": {
         "value": "2 / 3"
     },
-    "item-gift-6-url": {},
     "item-gift-6-notes": {
         "value": "Have the pasta one"
     },

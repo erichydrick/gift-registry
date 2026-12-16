@@ -250,6 +250,11 @@ func elementData(pageElem html.Node) string {
 
 			return attr.Val
 
+		} else if pageElem.Data == "a" && attr.Key == "href" {
+
+			/* The "value" of a URL is where it's linking to */
+			return attr.Val
+
 		}
 
 	}

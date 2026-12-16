@@ -8,9 +8,9 @@
     --primary-color: oklch(75.4% 0.171 138.2);
     --primary-color-light: oklch(87.7% 0.171 138.2);
     --primary-color-dark: oklch(63.1% 0.171 138.2);
-    --secondary-color: oklch(72.5% 0.101 236.1);
-    --secondary-color-light: oklch(86.25% 0.101 236.1);
-    --secondary-color-dark: oklch(58.75% 0.101 236.1);
+    --secondary-color: oklch(80.47% 0.0729 199.12);
+    --secondary-color-light: oklch(90.24% 0.101 236.1);
+    --secondary-color-dark: oklch(70.71% 0.101 236.1);
     --text-color: oklch(17.8% 0 0);
     --text-color-light: oklch(58.9% 0 0);
     --text-color-dark: oklch(0.00% 0 0);
@@ -444,7 +444,7 @@ td {
 #registries {
     column-gap: 2ch;
     display: flex;
-    height: 100%;
+    height: 95%;
     overflow: auto;
     scroll-snap-type: x mandatory;
     width: 100%;

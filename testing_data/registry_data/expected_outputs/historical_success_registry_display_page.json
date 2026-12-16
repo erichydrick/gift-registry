@@ -83,7 +83,7 @@
         "value": "0 / 1"
     },
     "item-gift-1-url": {
-        "value": ""
+        "omitted": true
     },
     "item-gift-1-notes": {
         "value": "This should not appear"
@@ -94,8 +94,9 @@
     "item-gift-1-claim-0-gift-date": {
         "presentOnly": true
     },
-    "item-gift-1-give-on": {},
-    "item-gift-1-claim-button": {},
+    "item-gift-1-claim-button": {
+        "omitted": true
+    },
     "item-gift-7-name": {
         "value": "Another old gift"
     },
@@ -103,10 +104,10 @@
         "value": "0 / 1"
     },
     "item-gift-7-url": {
-        "value": ""
+        "omitted": true
     },
     "item-gift-7-notes": {
-        "value": ""
+        "omitted": true
     },
     "item-gift-7-claimant-0": {
         "value": "The OtherFamily"
@@ -114,6 +115,7 @@
     "item-gift-7-claim-0-gift-date": {
         "presentOnly": true
     },
-    "item-gift-7-give-on": {},
-    "item-gift-7-claim-button": {}
+    "item-gift-7-claim-button": {
+        "omitted": true
+    }
 }
