@@ -452,9 +452,16 @@ td {
 
 #registries>.registry {
     background-color: var(--content-color);
-    border: 1px solid var(--primary-color);
     flex: 0 0 auto;
     padding: 1rem 2ch;
     scroll-snap-align: center;
     width: 85ch;
+}
+
+#registries>.registry.active {
+    border: 2px solid var(--primary-color);
+}
+
+#registries>.registry .registry-item.active {
+    border: 2px solid var(--secondary-color);
 }

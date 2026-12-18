@@ -1,3 +1,5 @@
+let itemNum = 0; 
+let registryID = "";
 let registryNum = 0; 
 
 document.addEventListener("keyup", (evt) => {
@@ -72,21 +74,74 @@ function showForm(id) {
 function nextRegistry() {
    
     registryNum = wrapRegistryNum(registryNum + 1);
-    showRegistry(); 
+    selectRegistry(); 
 
 }
 
 function previousRegistry() {
   
     registryNum = wrapRegistryNum(registryNum - 1);
-    showRegistry(); 
+    selectRegistry(); 
 
 }
 
-function showRegistry() {
+function selectItem() {
 
+    console.log("Registry ID:", registryID);
+    console.log("Selector:", "#" + registryID + " .registry-item");
+    const items = document.querySelectorAll("#" + registryID + " .registry-item");
+
+    if (items.length === 0) {
+        itemNum = 0;
+        return;
+    }
+
+    Array.from(items)
+        .forEach((elem) => elem.classList.remove("active"));
+
+    activeItem = items[itemNum];
+    activeItem.classList.add("active");
+    activeItem.scrollIntoView();
+
+}
+
+function selectRegistry() {
+
+    /* Reset the "active" class so we're highlighting the "current" registry */
+    Array.from(document.querySelectorAll("#registries>.registry"))
+            .forEach((elem) => elem.classList.remove("active"));
+    
     /* Show the target registry */
-    document.querySelectorAll("#registries>.registry")[registryNum].scrollIntoView();
+    activeRegistry = document.querySelectorAll("#registries>.registry")[registryNum];
+    activeRegistry.classList.add("active");
+    activeRegistry.scrollIntoView();
+
+    registryID = activeRegistry.id;
+    itemNum = 0;
+    selectItem();
+
+}
+
+function wrapItemNum(num) {
+
+    const registryID = document.querySelectorAll("#registries>.registry")[registryNum].id;
+    const itemCount = document.querySelectorAll("#" + registryID + ">.registry-item");
+
+    /* "Loop" the items when you go past the top or bottom of the list */
+    if (num >= itemCount) {
+        
+        return 0; 
+
+    } else if (num < 0) {
+
+        return itemCount - 1;
+
+    } else {
+
+        return num;
+
+    }
+
 
 }
 
@@ -94,7 +149,7 @@ function wrapRegistryNum(num) {
 
     const registryCount = document.querySelectorAll("#registries>.registry").length;
     
-    /* "Loop" the registries when you go past an "edge" */
+    /* "Loop" the registries when you go past the first or last registry */
     if (num >= registryCount) {
 
         return 0;

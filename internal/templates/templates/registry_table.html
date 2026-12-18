@@ -1,5 +1,5 @@
 {{define "registry-table"}}
-<div id="registry-{{.PersonID}}" class="registry shadowed">
+<div id="registry-{{.PersonID}}" class="registry shadowed" tabindex="-1">
     <h3 id="registry-{{.PersonID}}-label" class="center-text mb-3">{{.DisplayName}}'s Registry</h3>
 
     {{if .Items}}
@@ -7,7 +7,7 @@
         {{$historical := .Historical}}
         {{$self := .Self}}
         {{range $key, $value := .Items}}
-        <div id="item-{{$key}}" class="registry-item">
+        <div id="item-{{$key}}" class="registry-item" tabindex="-1">
             <div class="regsitry-item-header">
                 {{if ne $value.URL ""}}
                 <a id="item-{{$key}}-url" href="{{$value.URL}}" target="_blank">
@@ -17,16 +17,22 @@
                 </a>
                 {{end}}
             </div>
-            <em>Still wants <div id="item-{{$key}}-quantity">{{$value.Remaining}} / {{$value.Quantity}}</div></em>
+            <div>
+                Still wants <span id="item-{{$key}}-quantity">{{$value.Remaining}} / {{$value.Quantity}}</span>
+            </div>
             {{if $value.Notes}} 
-            <div id="item-{{$key}}-notes" class="item-notes">
-                {{$value.Notes}}
+            <div>
+                <em>
+                    <span id="item-{{$key}}-notes" class="item-notes">{{$value.Notes}}</span>
+                </em>
             </div>
             {{end}}
         </div>
         <div>
             {{if and (ne true $historical) (gt $value.Remaining 0) (eq false $self)}} 
-            <input id="item-{{$key}}-claim-button" type="checkbox" />
+            <input id="item-{{$key}}-claim-button" type="checkbox">
+                We'll get this
+            </input>
             {{end}}
             {{range $idx, $claim := $value.Claims}}
             <span id="item-{{$key}}-claimant-{{$idx}}">{{$claim.Claimant}}</span><br />
