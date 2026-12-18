@@ -10,7 +10,7 @@
         <div class="form-input-group">
             <label for="login-email">Email address</label>
             <div class="flex-column">
-                <input type="text" id="login-email" name="email" value="{{or .Email ""}}" />
+                <input type="text" id="login-email" name="email" value="{{or .Email ""}}" tabindex="1" />
                 {{if and (ne .Errors.Email nil) (ne .Errors.Email "" )}}
                 <small id="login-email-error" class="danger">{{.Errors.Email}}</small>
                 {{end}}

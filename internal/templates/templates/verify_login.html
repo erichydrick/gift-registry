@@ -8,7 +8,7 @@
     <div class="form-input-group">
         <label for="verify-code">Verification code</label>
         <div class="flex-column">
-            <input type="text" id="verify-code" name="code" />
+            <input type="text" id="verify-code" name="code" tabindex="1" />
             {{if ne .Errors.Code "" }}
             <small id="verify-code-error" class="danger">{{.Errors.Code}}</small>
             {{end}}
