@@ -2,6 +2,7 @@ package profile_test
 
 import (
 	"context"
+	"database/sql"
 	"log"
 	"log/slog"
 	"net/http"
@@ -27,7 +28,7 @@ type person struct {
 	firstName     string
 	lastName      string
 	displayName   string
-	email         string
+	email         sql.NullString
 	householdName string
 }
 
@@ -191,6 +192,7 @@ func TestProfileUpdates(t *testing.T) {
 
 	testData := []struct {
 		elementsFile    string
+		status          int
 		success         bool
 		testName        string
 		token           string
@@ -198,6 +200,7 @@ func TestProfileUpdates(t *testing.T) {
 	}{
 		{
 			elementsFile: "success_profile_update.json",
+			status:       200,
 			success:      true,
 			testName:     "Successful profile update changed",
 			token:        "success-update-token",
@@ -212,6 +215,7 @@ func TestProfileUpdates(t *testing.T) {
 		},
 		{
 			elementsFile: "failed_profile_update_bad_first_name.json",
+			status:       400,
 			success:      false,
 			token:        "bad-first-name-token",
 			testName:     "Failed update no first name",
@@ -226,26 +230,26 @@ func TestProfileUpdates(t *testing.T) {
 		},
 		{
 			elementsFile: "failed_profile_update_bad_last_name_and_email.json",
+			status:       400,
 			success:      false,
-			testName:     "Failed profile update last name and email",
-			token:        "bad-last-email-token",
+			testName:     "Failed profile update last name",
+			token:        "bad-last-name-token",
 			updatedUserData: test.UserData{
 				DisplayName:   "Root",
-				Email:         "",
-				ExternalID:    "bad-last-email",
-				FirstName:     "FailedLastAndEmail",
-				HouseholdName: "Failed update last name and email house",
+				ExternalID:    "bad-last-name",
+				FirstName:     "FailedLastName",
+				HouseholdName: "Failed update last name house",
 				LastName:      "",
 			},
 		},
 		{
 			elementsFile: "success_profile_update_clear_display_name.json",
+			status:       200,
 			success:      true,
 			testName:     "Clear display name",
 			token:        "clear-display-token",
 			updatedUserData: test.UserData{
 				DisplayName:   "",
-				Email:         "cleardisplayname@localhost.com",
 				ExternalID:    "clear-display",
 				FirstName:     "Clear",
 				HouseholdName: "Clear display name success house",
@@ -254,12 +258,12 @@ func TestProfileUpdates(t *testing.T) {
 		},
 		{
 			elementsFile: "success_profile_update_change_household_name.json",
-			success:      false,
+			status:       200,
+			success:      true,
 			testName:     "Update household name",
 			token:        "valid-household-token",
 			updatedUserData: test.UserData{
 				DisplayName:   "Valid",
-				Email:         "validhouseholdname@localhost.com",
 				ExternalID:    "valid-household",
 				FirstName:     "Valid",
 				HouseholdName: "New valid household name",
@@ -268,6 +272,7 @@ func TestProfileUpdates(t *testing.T) {
 		},
 		{
 			elementsFile: "success_profile_update_modify_managed_profile.json",
+			status:       200,
 			success:      true,
 			testName:     "Update managed profile",
 			token:        "update-manager-profile-token",
@@ -294,7 +299,6 @@ func TestProfileUpdates(t *testing.T) {
 			}
 
 			form := url.Values{}
-			form.Add("email", data.updatedUserData.Email)
 			form.Add("externalID", data.updatedUserData.ExternalID)
 			form.Add("firstName", data.updatedUserData.FirstName)
 			form.Add("lastName", data.updatedUserData.LastName)
@@ -321,8 +325,8 @@ func TestProfileUpdates(t *testing.T) {
 			}()
 			if err != nil {
 				t.Fatal("Error getting the updated profile page!", err)
-			} else if res.StatusCode != http.StatusOK {
-				t.Fatal("Got an error status from the server!", res.StatusCode)
+			} else if res.StatusCode != data.status {
+				t.Fatal("Unexpected response status. Expected ", data.status, " but got ", res.StatusCode)
 			}
 
 			doc, err := html.Parse(res.Body)
@@ -373,10 +377,6 @@ func TestProfileUpdates(t *testing.T) {
 					}
 				}
 
-				/* The following fields only get changed for non-managed profiles */
-				if data.updatedUserData.Type != "MANAGED" && updatedRecord.email != data.updatedUserData.Email {
-					t.Fatal("Updated email address doesn't match the expected value! DB", updatedRecord.email, " expected", data.updatedUserData.Email)
-				}
 				if data.updatedUserData.Type != "MANAGED" && updatedRecord.householdName != data.updatedUserData.HouseholdName {
 					t.Fatal("Updated household doesn't match the expected value! DB", updatedRecord.householdName, " expected", data.updatedUserData.HouseholdName)
 				}

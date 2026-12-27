@@ -12,10 +12,6 @@
     "display-name-clear-display": {
         "value": "Clear"
     },
-    "email-clear-display": {
-        "disabled": true,
-        "value": "cleardisplayname@localhost.com"
-    },
     "household-name-clear-display": {
         "value": "Clear display name success house"
     },

@@ -12,10 +12,6 @@
     "display-name-valid-household": {
         "value": "Valid"
     },
-    "email-valid-household": {
-        "disabled": true,
-        "value": "validhouseholdname@localhost.com"
-    },
     "household-name-valid-household": {
         "value": "New valid household name"
     },

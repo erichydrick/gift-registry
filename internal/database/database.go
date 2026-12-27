@@ -82,7 +82,6 @@ func (dbConn DBConn) Close() (err error) {
 
 	if dbConn.db != nil {
 
-		dbConn.db.Exec("PRAGMA wal_checkpoint(TRUNCATE)")
 		err = dbConn.db.Close()
 		if err == nil {
 			dbConn = DBConn{}
@@ -131,8 +130,6 @@ func (dbConn DBConn) Execute(
 
 	histogram.Record(ctx, float64(time.Since(start).Milliseconds()))
 
-	/* Write the update to the DB file */
-	dbConn.db.ExecContext(ctx, "PRAGMA wal_checkpoint(TRUNCATE)")
 	return res, nil
 }
 
@@ -204,8 +201,6 @@ func (dbConn DBConn) ExecuteBatch(
 
 	histogram.Record(ctx, float64(time.Since(start).Milliseconds()))
 
-	/* Write the update to the DB file */
-	dbConn.db.ExecContext(ctx, "PRAGMA wal_checkpoint(TRUNCATE)")
 	return
 }
 
@@ -389,6 +384,7 @@ func cleanup(
 					slog.String("errorMessage", err.Error()),
 				)
 			}
+			dbConn.db.Exec("PRAGMA wal_checkpoint(TRUNCATE)")
 		/* The app is shutting down, stop polling to clean up old tokens */
 		case <-ctx.Done():
 			ticker.Stop()
