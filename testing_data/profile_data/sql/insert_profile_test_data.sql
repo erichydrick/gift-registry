@@ -8,7 +8,7 @@ INSERT INTO people (person_id, external_id, email, display_name, first_name, las
         (7, 'profile-update-bad-temp', 'updateprofilebadtemplate@localhost.com', 'Update', 'Update', 'Profile', 'NORMAL'),
         (8, 'success-update', 'completedupdate@localhost.com', 'Sudo', 'Completed', 'Modification', 'NORMAL'),
         (9, 'bad-first-name', 'failedupdatenofirstname@localhost.com', 'Root', 'Nofirst', 'Name', 'NORMAL'),
-        (10, 'bad-last-email', 'failedupdatemultipleFields@localhost.com', 'Root', 'FailedLastAndEmail', 'Update', 'NORMAL'),
+        (10, 'bad-last-name', 'failedupdatemultipleFields@localhost.com', 'Root', 'FailedLastName', 'Update', 'NORMAL'),
         (11, 'clear-display', 'cleardisplayname@localhost.com', 'Blanked', 'Clear', 'Displayname', 'NORMAL'),
         (12, 'update-manager-profile', 'managedprofileupdate@localhost.com', 'Root', 'Successful', 'Update', 'NORMAL'),
         (13, 'update-managed-profile-1', '', 'NotToBe', 'NotToBe', 'Modified', 'MANAGED'),
@@ -46,7 +46,7 @@ INSERT INTO sessions (session_id, person_id, expiration, user_agent)
         ('profile-update-bad-temp-token', 7, Datetime('now', '+5 minutes'), 'test-user-agent'),
         ('success-update-token', 8, Datetime('now', '+5 minutes'), 'test-user-agent'),
         ('bad-first-name-token', 9, Datetime('now', '+5 minutes'), 'test-user-agent'),
-        ('bad-last-email-token', 10, Datetime('now', '+5 minutes'), 'test-user-agent'),
+        ('bad-last-name-token', 10, Datetime('now', '+5 minutes'), 'test-user-agent'),
         ('clear-display-token', 11, Datetime('now', '+5 minutes'), 'test-user-agent'),
         ('update-manager-profile-token', 12, Datetime('now', '+5 minutes'), 'test-user-agent'),
         ('valid-household-token', 15, Datetime('now', '+5 minutes'), 'test-user-agent');

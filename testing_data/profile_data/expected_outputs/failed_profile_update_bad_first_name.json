@@ -12,10 +12,6 @@
     "display-name-bad-first-name": {
         "value": "Sudo"
     },
-    "email-bad-first-name": {
-        "disabled": true,
-        "value": "failedupdatenofirstname@localhost.com"
-    },
     "household-name-bad-first-name": {
         "value": "Failed update first name house"
     },

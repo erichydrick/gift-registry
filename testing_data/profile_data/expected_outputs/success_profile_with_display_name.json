@@ -12,10 +12,6 @@
     "display-name-succ-disp-name": {
         "value": "Root"
     },
-    "email-succ-disp-name": {
-        "disabled": true,
-        "value": "displayName@localhost.com"
-    },
     "household-name-succ-disp-name": {
         "value": "Disp"
     },

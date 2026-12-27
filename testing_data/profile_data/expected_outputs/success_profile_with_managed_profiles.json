@@ -12,10 +12,6 @@
     "display-name-manager-profile": {
         "value": "Root"
     },
-    "email-manager-profile": {
-        "disabled": true,
-        "value": "profilewithkids@localhost.com"
-    },
     "household-name-manager-profile": {
         "value": "Disp"
     },

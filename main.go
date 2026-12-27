@@ -16,7 +16,6 @@ import (
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp"
 	"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp"
-	"go.opentelemetry.io/otel/exporters/otlp/otlptrace"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp"
 	"go.opentelemetry.io/otel/exporters/stdout/stdoutlog"
 	"go.opentelemetry.io/otel/exporters/stdout/stdoutmetric"
@@ -189,11 +188,12 @@ func newLoggerProvider(ctx context.Context, otelResource *resource.Resource, get
 
 /* Sets up the OTel meter provider */
 func newMetricProvider(ctx context.Context, otelResource *resource.Resource, getenv func(string) string) (*metric.MeterProvider, error) {
+
 	var metricExporter metric.Exporter
 	var err error
 	if getenv("OTEL_EXPORTER_OTLP_ENDPOINT") != "" {
 
-		metricExporter, err = otlpmetrichttp.New(ctx)
+		metricExporter, err = otlpmetrichttp.New(ctx, otlpmetrichttp.WithInsecure())
 		if err != nil {
 			return nil, fmt.Errorf("error initializing the metric provider: %v", err)
 		}
@@ -232,13 +232,14 @@ func newResource() *resource.Resource {
 
 /* Sets up the OTel tracing provider */
 func newTracerProvider(ctx context.Context, otelResource *resource.Resource, getenv func(string) string) (*trace.TracerProvider, error) {
+
 	var traceExporter trace.SpanExporter
 	var err error
 
 	/* Choose between exporting traces to a collector or writing to the logs */
 	if getenv("OTEL_EXPORTER_OTLP_ENDPOINT") != "" {
 
-		traceExporter, err = otlptrace.New(ctx, otlptracehttp.NewClient())
+		traceExporter, err = otlptracehttp.New(ctx, otlptracehttp.WithInsecure())
 		if err != nil {
 			return nil, fmt.Errorf("error setting up tracing provider: %v", err)
 		}

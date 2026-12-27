@@ -12,10 +12,6 @@
     "display-name-success-update": {
         "value": "Sudo"
     },
-    "email-success-update": {
-        "disabled": true,
-        "value": "completedupdate@localhost.com"
-    },
     "household-name-success-update": {
         "value": "New House Success"
     },

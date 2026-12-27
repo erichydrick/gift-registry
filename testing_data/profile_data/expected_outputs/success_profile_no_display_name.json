@@ -14,10 +14,6 @@
     "display-name-succ-def-disp-name": {
         "value": "Display"
     },
-    "email-succ-def-disp-name": {
-        "disabled": true,
-        "value": "nodisplayname@localhost.com"
-    },
     "household-name-succ-def-disp-name": {
         "value": "Disp"
     },
