@@ -26,18 +26,18 @@
                 </em>
             </div>
             {{end}}
-        </div>
-        <div>
-            {{if and (ne true $historical) (gt $value.Remaining 0) (eq false $self)}} 
-            <input id="item-{{$key}}-claim-button" type="checkbox">
-                We'll get this
-            </input>
-            {{end}}
-            {{range $idx, $claim := $value.Claims}}
-            <span id="item-{{$key}}-claimant-{{$idx}}">{{$claim.Claimant}}</span><br />
-            (<span id="item-{{$key}}-claim-{{$idx}}-gift-date">{{formatDate $claim.GiftDate}}</span>)
-            <br />
-            {{end}}
+            <div>
+                {{if and (ne true $historical) (gt $value.Remaining 0) (eq false $self)}} 
+                <input id="item-{{$key}}-claim-button" type="checkbox">
+                    We'll get this
+                </input>
+                {{end}}
+                {{range $idx, $claim := $value.Claims}}
+                <span id="item-{{$key}}-claimant-{{$idx}}">{{$claim.Claimant}}</span><br />
+                (<span id="item-{{$key}}-claim-{{$idx}}-gift-date">{{formatDate $claim.GiftDate}}</span>)
+                <br />
+                {{end}}
+            </div>
         </div>
         {{end}}
     </div>
