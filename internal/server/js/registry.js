@@ -5,11 +5,9 @@ let registryNum = 0;
 document.addEventListener("keyup", (evt) => {
 
     /* 
-     * Navigation keybinds require the shift AND control modifiers. 
-     * Using === false instead of a leading because with parentheses this is 
-     * just easier to read
+     * Ignore the keyboard shortcuts if you're in an input field.
      */
-    if ((evt.shiftKey && evt.ctrlKey) === false) {
+    if (document.activeElement.tagName?.toLowerCase() === "input") {
         return;
     }
 
@@ -17,25 +15,28 @@ document.addEventListener("keyup", (evt) => {
 
         case "ArrowDown":
         case "J":
+        case "j":
             nextItem();
             break;
 
         case "ArrowLeft":
         case "H":
+        case "h":
             previousRegistry();
             break;
 
         case "ArrowRight":
         case "L":
+        case "l":
             nextRegistry();
             break;
 
         case "ArrowUp":
         case "K":
+        case "k":
             previousItem();
             break;
 
-        case "ArrowLeft":
         default:
             break;
 
@@ -51,13 +52,29 @@ function cancelRequest(id) {
     /* Hide the form's div and show the request item button */
     document.getElementById("new-item-" + id).hidden = true;
     document.getElementById("register-gift-btn-" + id).hidden = false;
-
+ 
     /* Re-hide the headers if there isn't an existing item */
-    const listHeaders = document.getElementById("list-table-" + id);
-    if (!listHeaders) {
+    const itemList = document.querySelectorAll("#item-list-" + id);
 
-        document.getElementById("item-list-" + id).hidden = true;
-        document.getElementById("registry-" + id + "-nothing-wanted-msg").hidden = false;
+    /*
+     * Yes I could use the falsey !itemList - this is just easier to read
+     * because it doesn't hide the ! character between parenthesis and text.
+     */
+    if (itemList.length < 1) {
+
+        /* 
+         * Re-show the "nothing requested" message if you cancel on the first request
+         */
+        const nothingWantedMsg = document.getElementById("registry-" + id + "-nothing-wanted-msg");
+        if (nothingWantedMsg) {
+
+            nothingWantedMsg.hidden = false;
+
+        }
+
+    } else {
+
+        document.getElementById("item-list-" + id).hidden = false;
 
     }
 
@@ -74,7 +91,7 @@ function clearSelectedItems() {
 function showForm(id) {
 
     /* Show the request item form */
-    document.getElementById("item-list-" + id).hidden = false;
+    // document.getElementById("item-list-" + id).hidden = false;
     document.getElementById("new-item-" + id).hidden = false;
 
     /* Hide the request item button */
@@ -135,7 +152,7 @@ function selectItem() {
     activeItem.classList.add("active");
     activeItem.scrollIntoView({ 
         behavior: "instant", 
-        block: "start", 
+        block: "nearest", 
         inline: "center" 
     });
 
@@ -152,7 +169,7 @@ function selectRegistry() {
     activeRegistry.classList.add("active");
     activeRegistry.scrollIntoView({ 
         behavior: "instant", 
-        block: "start", 
+        block: "nearest", 
         inline: "center" 
     });
 

@@ -2,12 +2,22 @@
 <div id="new-item-{{.PersonID}}" class="registry-items" {{if not .ErrorMsg}}hidden{{end}}>
     <form id="new-item-form-{{.PersonID}}" hx-post="/registry/{{.PersonID}}" hx-disable="submit-item-request-{{.PersonID}}, cancel-item-request-{{.PersonID}}" hx-swap="outerHTML" hx-target="#registry-{{.PersonID}}" hx-status:4xx="target:#new-item-{{.PersonID}}">
         <div id="new-item-{{.PersonID}}-error-msg" class="danger mt-2" {{if not .ErrorMsg}}hidden{{end}}>{{.ErrorMsg}}</div>
-        <input id="new-item-{{.PersonID}}-name" name="itemName" type="text" class="item-name-col" value="{{.NewItemName}}"></input>
-        <input id="new-item-{{.PersonID}}-qty" name="itemQty" type="number" class="item-qty-col" min="1" max="1000000" value="{{maxVal 1 .NewItemQuantity}}"></input>
-        <input id="new-item-{{.PersonID}}-url" name="itemURL" type="text" class="item-url-col" value="{{.NewItemURL}}"></input>
-        <input id="new-item-{{.PersonID}}-notes" name="itemNotes" type="text" class="item-notes-col" value="{{.NewItemNotes}}"></input>
-        <div class="item-claimants-col"></div>
-        <div class="item-gift-dates-col"></div>
+        <div class="form-input-group">
+            <label for="new-item-{{.PersonID}}-name">Name?</label>
+            <span class="flex-column"><input id="new-item-{{.PersonID}}-name" name="itemName" type="text" value="{{.NewItemName}}"></input></span>
+        </div>
+        <div class="form-input-group">
+            <label for="new-item-{{.PersonID}}-qty">How many?</label>
+            <span class="flex-column"><input id="new-item-{{.PersonID}}-qty" name="itemQty" type="number" min="1" max="1000000" value="{{maxVal 1 .NewItemQuantity}}"></input></span>
+        </div>
+        <div class="form-input-group">
+            <label for="new-item-{{.PersonID}}-url">Link?</label>
+            <span class="flex-column"><input id="new-item-{{.PersonID}}-url" name="itemURL" type="text" value="{{.NewItemURL}}"></input></span>
+        </div>
+        <div class="form-input-group">
+            <label for="new-item-{{.PersonID}}-notes">Any notes?</label>
+            <span class="flex-column"><input id="new-item-{{.PersonID}}-notes" name="itemNotes" type="text" value="{{.NewItemNotes}}"></input></span>
+        </div>
         <br />
         <button id="submit-item-request-{{.PersonID}}" class="btn btn-contained secondary" type="submit">Please</button>
         <button id="cancel-item-request-{{.PersonID}}" class="btn" type="button" onclick="cancelRequest({{.PersonID}})">Never mind</button>

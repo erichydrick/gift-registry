@@ -71,6 +71,13 @@ form h2 {
     margin: 1rem;
 }
 
+h4,
+h5,
+h6 {
+    margin-block-start: 0;
+    margin-block-end: 1rem;
+}
+
 input {
     background-color: var(--content-color);
     border: none;
@@ -220,6 +227,20 @@ td {
     margin-top: 2rem;
 }
 
+.claims {
+    margin-top: 1rem;
+}
+
+.confirm-claim-btn {
+    background-color: var(--content-color);
+    color: var(--secondary-color);
+    float: right;
+}
+
+.confirm-claim-btn:hover {
+    color: var(--secondary-color-light);
+}
+
 .content {
     border: 1px solid var(--primary-color);
     background-color: var(--content-color);
@@ -228,11 +249,11 @@ td {
 
 .create-new-btn {
     background-color: var(--primary-color);
-    box-shadow: 0 3px 1px -2px var(--secondary-color-dark), 0 2px 2px 0 var(--secondary-color), 0 1px 5px 0 var(--secondary-color-light);
+    box-shadow: 0 3px 1px -2px var(--text-color-dark), 0 2px 2px 0 var(--text-color), 0 1px 5px 0 var(--text-color-light);
     color: var(--content-color);
     float: right;
     margin: .625rem;
-    -webkit-box-shadow: 0 3px 1px -2px rgba(0, 0, 0, .2), 0 2px 2px 0 rgba(0, 0, 0, .14), 0 1px 5px 0 rgba(0, 0, 0, .12);
+    -webkit-box-shadow: 0 3px 1px -2px var(--text-color-dark), 0 2px 2px 0 var(--text-color), 0 1px 5px 0 var(--text-color-light);
 }
 
 .create-new-btn:hover {
@@ -295,44 +316,6 @@ td {
 
 .hidden {
     display: none !important;
-}
-
-.item-name-col {
-    max-width: 16ch;
-    min-width: 16ch;
-}
-
-.item-qty-col {
-    max-width: 8ch;
-    min-width: 8ch;
-}
-
-.item-url-col {
-    max-width: 36ch;
-    min-width: 36ch;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.item-notes-col {
-    max-width: 42ch;
-    min-width: 42ch;
-}
-
-.item-claimants-col {
-    max-width: 24ch;
-    min-width: 24ch;
-}
-
-.item-gift-dates-col {
-    max-width: 24ch;
-    min-width: 24ch;
-}
-
-.item-claim-btns-col {
-    max-width: 16ch;
-    min-width: 16ch;
 }
 
 .item-list .registry-item {
@@ -399,6 +382,19 @@ td {
     color: var(--secondary-color);
 }
 
+.registry-item-claim {
+    float: right;
+}
+
+.registry-item-header {
+    display: inline-block;
+    width: 100%;
+}
+
+.registry-item-name {
+    float: left;
+}
+
 .registry-items {
     display: flex;
     flex-direction: row;
@@ -441,6 +437,10 @@ td {
 
 #nav-links {
     display: inline;
+}
+
+form[id^=new-item-form-] {
+    width: 100%;
 }
 
 #page-header {

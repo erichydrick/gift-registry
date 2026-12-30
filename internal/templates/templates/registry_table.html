@@ -1,19 +1,36 @@
-{{define "registry-table"}}
+{{define "registry-table"}} 
 <div id="registry-{{.PersonID}}" class="registry shadowed" tabindex="-1">
     <h3 id="registry-{{.PersonID}}-label" class="center-text mb-3">{{.DisplayName}}'s Registry</h3>
     {{if .Items}}
-    <div id="item-list-{{.PersonID}}" class="item-list">
+    <ol id="item-list-{{.PersonID}}" class="item-list">
         {{$historical := .Historical}}
         {{$self := .Self}}
         {{range $key, $value := .Items}}
-        <div id="item-{{$key}}" class="registry-item" tabindex="-1">
-            <div class="regsitry-item-header">
+        <li id="item-{{$key}}" class="registry-item"> 
+            <div class="registry-item-header">
+                <div class="registry-item-name">
                 {{if ne $value.URL ""}}
                 <a id="item-{{$key}}-url" href="{{$value.URL}}" target="_blank">
                 {{end}}
                     <h4 id="item-{{$key}}-name">{{$value.Name}}</h4>
                 {{if ne $value.URL ""}}
                 </a>
+                {{end}}
+                </div>
+                <!-- 
+                    TODO:  
+                    COULD BE SOMETHING LIKE I'LL/WE'LL GET THIS (DEPDENDS ON HOUSEHOLD SIZE) 
+                    DIFFERENT FOR WHEN ALREADY CLAIMED (CURRENT SHOPPING STATUS OR JUST CLAIMED?) 
+                    MAYBE FORMER FOR YOUR CLAIMS, LATTER FOR OTHERS? 
+                -->
+                {{if and (ne true $historical) (gt $value.Remaining 0) (eq false $self)}} 
+                <div class="registry-item-claim">
+                    <div>
+                    <input id="item-{{$key}}-claim-button" type="checkbox" />
+                    We'll get this
+                    </div>
+                    <button class="btn confirm-claim-btn" hidden>Confirm</button>
+                </div>
                 {{end}}
             </div>
             <div>
@@ -26,21 +43,22 @@
                 </em>
             </div>
             {{end}}
-            <div>
-                {{if and (ne true $historical) (gt $value.Remaining 0) (eq false $self)}} 
-                <input id="item-{{$key}}-claim-button" type="checkbox">
-                    We'll get this
-                </input>
-                {{end}}
-                {{range $idx, $claim := $value.Claims}}
-                <span id="item-{{$key}}-claimant-{{$idx}}">{{$claim.Claimant}}</span><br />
-                (<span id="item-{{$key}}-claim-{{$idx}}-gift-date">{{formatDate $claim.GiftDate}}</span>)
-                <br />
-                {{end}}
+            {{if $value.Claims}}
+            <div class="claims">
+                <h4>Claimed by</h4>
+                <ul>
+                    {{range $idx, $claim := $value.Claims}}
+                    <li>
+                        <span id="item-{{$key}}-claimant-{{$idx}}">{{$claim.Claimant}}</span> 
+                        (<span id="item-{{$key}}-claim-{{$idx}}-gift-date">{{formatDate $claim.GiftDate}}</span>)
+                    </li> <!-- IF YOU REMOVE THIS, REPLACE IT WITH <BR /> -->
+                    {{end}}
+                </ul>
             </div>
-        </div>
+            {{end}}
+        </li>
         {{end}}
-    </div>
+    </ol>
     {{else}}
     <div class="centered center-text"><em id="registry-{{.PersonID}}-nothing-wanted-msg">{{.DisplayName}} is happy and content and wants for nothing.</em></div>
     {{end}} 
